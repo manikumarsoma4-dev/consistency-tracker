@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consistency Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <div class="background-animation"></div>
+
+  <div class="app-container">
+    
+    <header class="app-header">
+      <div class="title-section">
+        <h1 class="glow-text">Consistency Tracker</h1>
+        <p class="subtitle">Commit to your daily growth.</p>
+      </div>
+
+      <div class="stats-container">
+        <div class="stat-card glass-panel">
+          <span class="stat-label">Total Solved</span>
+          <span class="stat-value" id="stat-total">0</span>
+        </div>
+        <div class="stat-card glass-panel highlight-streak">
+          <span class="stat-label">Current Streak</span>
+          <span class="stat-value" id="stat-streak">0 🔥</span>
+        </div>
+        <div class="stat-card glass-panel">
+          <span class="stat-label">Longest Streak</span>
+          <span class="stat-value" id="stat-longest-streak">0 🏆</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content glass-panel-large">
+      <div class="heatmap-header">
+        <h2>Your Progress Map</h2>
+        <div class="legend">
+          <span>Less</span>
+          <div class="legend-cell level-0"></div>
+          <div class="legend-cell level-1"></div>
+          <div class="legend-cell level-2"></div>
+          <div class="legend-cell level-3"></div>
+          <div class="legend-cell level-4"></div>
+          <span>More</span>
+        </div>
+      </div>
+      
+      <div class="heatmap-wrapper">
+        <div class="heatmap-container" id="heatmap">
+          <!-- Dynamically populated via JS -->
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Glassmorphic Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal glass-modal">
+      <div class="modal-header">
+        <h3 id="modal-date-title">Log Activity for ...</h3>
+        <button class="close-btn" id="modal-close">&times;</button>
+      </div>
+
+      <form id="log-form">
+        <div class="form-group">
+          <label for="problem-count">Problems Solved</label>
+          <input type="number" id="problem-count" name="count" min="0" required placeholder="e.g. 2">
+        </div>
+
+        <div class="form-group">
+          <label for="topic">Topic</label>
+          <select id="topic" name="topic">
+            <option value="General">General / Study</option>
+            <option value="Arrays & Hashing">Arrays & Hashing</option>
+            <option value="Two Pointers">Two Pointers</option>
+            <option value="Sliding Window">Sliding Window</option>
+            <option value="Stack">Stack</option>
+            <option value="Binary Search">Binary Search</option>
+            <option value="Linked List">Linked List</option>
+            <option value="Trees">Trees</option>
+            <option value="Tries">Tries</option>
+            <option value="Heap / Priority Queue">Heap / Priority Queue</option>
+            <option value="Backtracking">Backtracking</option>
+            <option value="Graphs">Graphs</option>
+            <option value="Dynamic Programming">Dynamic Programming</option>
+            <option value="Math & Geometry">Math & Geometry</option>
+            <option value="Bit Manipulation">Bit Manipulation</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Difficulty</label>
+          <div class="difficulty-toggle">
+            <input type="radio" id="diff-easy" name="difficulty" value="Easy" checked>
+            <label for="diff-easy" class="btn-diff easy">Easy</label>
+            
+            <input type="radio" id="diff-medium" name="difficulty" value="Medium">
+            <label for="diff-medium" class="btn-diff medium">Medium</label>
+            
+            <input type="radio" id="diff-hard" name="difficulty" value="Hard">
+            <label for="diff-hard" class="btn-diff hard">Hard</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Problem Links</label>
+          <div class="link-input-group">
+            <input type="url" id="new-link-input" placeholder="https://leetcode.com/problems/...">
+            <button type="button" id="add-link-btn" class="btn-secondary">Add</button>
+          </div>
+          <ul id="link-list" class="link-list"></ul>
+        </div>
+
+        <button type="submit" class="submit-btn glow-btn">Save Progress</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Heatmap Tooltip -->
+  <div class="tooltip glass-tooltip" id="tooltip">
+    <div class="tooltip-date" id="tt-date">Date</div>
+    <div class="tooltip-count" id="tt-count">0 problems</div>
+    <div class="tooltip-topic" id="tt-topic">Topic</div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
